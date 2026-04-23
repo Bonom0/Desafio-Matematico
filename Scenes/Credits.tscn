@@ -76,6 +76,11 @@ layout_mode = 2
 text = "Gustavo Felipe Elsner"
 fit_content = true
 
+[node name="nome3" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1080966482]
+layout_mode = 2
+text = "Gustavo Ramos"
+fit_content = true
+
 [node name="spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1203999404]
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2

@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_start_btn_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Fase-1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/loading_screen.tscn")
 
 
 func _on_credits_btn_pressed() -> void:
