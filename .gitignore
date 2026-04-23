@@ -1,0 +1,56 @@
+# =========================
+# GODOT 4
+# =========================
+
+.import/
+.godot/
+
+export_presets.cfg
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+
+# =========================
+# LOGS / TEMP
+# =========================
+
+*.log
+*.tmp
+
+# =========================
+# BUILD / EXPORT
+# =========================
+
+Builds/
+Buids/
+bin/
+dist/
+exports/
+
+# =========================
+# C# / .NET
+# =========================
+
+.mono/
+data_*/
+obj/
+bin/
+
+*.csproj.user
+*.suo
+*.user
+*.userprefs
+
+# Visual Studio / Rider / VSCode
+.vscode/
+.idea/
+.vs/
+
+# =========================
+# BACKUPS
+# =========================
+
+*.bak
+*.old
+*~

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://dskn5s5kbaunq"]
+
+[ext_resource type="Script" uid="uid://bl0g6fqyrrft2" path="res://Scripts/main_menu.gd" id="1_8saeu"]
+[ext_resource type="Texture2D" uid="uid://cb6xvirljporx" path="res://Assets/Backgrounds/title-screen.jpg" id="1_tt5f1"]
+[ext_resource type="Texture2D" uid="uid://dtbq3ce4ef0eu" path="res://Assets/Backgrounds/game-logo2.png" id="3_ghw46"]
+[ext_resource type="Theme" uid="uid://bccmap35w74ku" path="res://Assets/UI/btn_tema_padrao.tres" id="4_ghw46"]
+[ext_resource type="Texture2D" uid="uid://b2hq3fjpdxy23" path="res://Assets/Sprites/stewie_idle.png" id="5_df05h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_853f1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8saeu"]
+
+[node name="MainMenu" type="Control" unique_id=960984908]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8saeu")
+
+[node name="bg" type="TextureRect" parent="." unique_id=1485947580]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_tt5f1")
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=346425436]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=138745825]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=258172885]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="game_logo" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=700415888]
+custom_minimum_size = Vector2(200, 170)
+layout_mode = 2
+texture = ExtResource("3_ghw46")
+expand_mode = 2
+
+[node name="start_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1161546208]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme = ExtResource("4_ghw46")
+theme_override_font_sizes/font_size = 22
+text = "START"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1155696648]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_853f1")
+
+[node name="credits_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=322193042]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme = ExtResource("4_ghw46")
+theme_override_font_sizes/font_size = 22
+text = "CREDITS"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1270095928]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8saeu")
+
+[node name="quit_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=692459554]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme = ExtResource("4_ghw46")
+theme_override_font_sizes/font_size = 22
+text = "QUIT GAME
+"
+
+[node name="mochi" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=919077468]
+visible = false
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("5_df05h")
+expand_mode = 2
+stretch_mode = 5
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/start_btn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/credits_btn" to="." method="_on_credits_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/quit_btn" to="." method="_on_quit_btn_pressed"]
