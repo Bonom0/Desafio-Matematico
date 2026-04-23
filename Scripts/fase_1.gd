@@ -7,20 +7,30 @@ var resposta_correta: int = 0
 var perguntas_respondidas: int = 0
 const TOTAL_PERGUNTAS: int = 3
 
+# Controle de Áudio
+var mutado: bool = false
+
 # Referências (Verifique se os caminhos batem com sua árvore de cenas)
 @onready var vidas_label = get_node_or_null("quadro-content/VBoxContainer/VBoxContainer/vidas")
 @onready var pontos_label = get_node_or_null("quadro-content/VBoxContainer/VBoxContainer/pontos")
 @onready var pergunta_label = get_node_or_null("quadro-content/VBoxContainer/pergunta")
 @onready var grid_respostas = get_node_or_null("quadro-content/VBoxContainer/resposta_btn")
 
+@onready var audio_player = $AudioStreamPlayer
+@onready var audio_btn = $"quadro-content/VBoxContainer/VBoxContainer/audio_btn"
+
 func _ready():
 	randomize()
+
 	if vidas_label == null:
 		print("Erro: Caminhos dos nós não encontrados!")
 		return
+
+	audio_btn.text = "🔊"
+
 	atualizar_hud()
 	gerar_pergunta()
-	
+
 	for botao in grid_respostas.get_children():
 		if botao is Button:
 			botao.pressed.connect(_ao_pressionar_botao.bind(botao))
@@ -52,32 +62,42 @@ func gerar_pergunta():
 func _ao_pressionar_botao(botao: Button):
 	if int(botao.text) == resposta_correta:
 		pontos += 10
-		perguntas_respondidas += 1 # Conta a pergunta certa
+		perguntas_respondidas += 1
 		gerar_pergunta()
 	else:
 		vidas -= 1
 		if vidas <= 0:
 			perder_fase()
 		else:
-			# Opcional: Você pode escolher se errar pula a pergunta ou não
-			# Se quiser que ele tente a mesma pergunta, remova a linha abaixo:
-			# perguntas_respondidas += 1 
 			gerar_pergunta()
+
 	atualizar_hud()
 
 func atualizar_hud():
 	var coracoes = ""
+
 	for i in range(vidas):
 		coracoes += "❤️"
+
 	vidas_label.text = "[left]" + coracoes + "[/left]"
 	pontos_label.text = "[left]Pontos: " + str(pontos) + "[/left]"
 
 # --- Lógica de Transição de Telas ---
 
 func vencer_fase():
-	# Muda para a cena de vitória (Certifique-se que o caminho existe)
 	get_tree().change_scene_to_file("res://Scenes/Victory.tscn")
 
 func perder_fase():
-	# Muda para a cena de Game Over
 	get_tree().change_scene_to_file("res://Scenes/GameOver.tscn")
+
+# --- Controle de Áudio ---
+
+func _on_audio_btn_pressed() -> void:
+	mutado = !mutado
+
+	if mutado:
+		audio_player.volume_db = -80
+		audio_btn.text = "🔇"
+	else:
+		audio_player.volume_db = 0
+		audio_btn.text = "🔊"
