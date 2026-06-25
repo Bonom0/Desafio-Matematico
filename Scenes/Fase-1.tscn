@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cu1bvhqe0o44k" path="res://Scripts/fase_1.gd" id="1_500fo"]
 [ext_resource type="Texture2D" uid="uid://bcrfsf2rchjwk" path="res://Assets/Backgrounds/bg-fase-1.png" id="2_5yfjq"]
-[ext_resource type="Theme" uid="uid://bccmap35w74ku" path="res://Assets/UI/btn_tema_padrao.tres" id="3_86s25"]
 [ext_resource type="PackedScene" uid="uid://w5nl1m2g7okj" path="res://Scenes/Pause-Menu.tscn" id="3_wvmal"]
 [ext_resource type="AudioStream" uid="uid://dithkync6mluj" path="res://Assets/Audio/bg_song.wav" id="4_jg5gk"]
 
@@ -69,12 +68,26 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="quadro-content/VBoxContainer" unique_id=892241468]
 layout_mode = 2
 
-[node name="vidas" type="RichTextLabel" parent="quadro-content/VBoxContainer/VBoxContainer" unique_id=1785252261]
-custom_minimum_size = Vector2(50, 20)
+[node name="TopoHUDContainer" type="HBoxContainer" parent="quadro-content/VBoxContainer/VBoxContainer" unique_id=79380286]
+layout_mode = 2
+
+[node name="vidas" type="RichTextLabel" parent="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer" unique_id=1785252261]
+custom_minimum_size = Vector2(70, 20)
 layout_mode = 2
 bbcode_enabled = true
 text = "❤️❤️❤️"
 fit_content = true
+
+[node name="SpacerHUD" type="Control" parent="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer" unique_id=1028619208]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="VolumeSlider" type="HSlider" parent="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer" unique_id=11829848]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
 
 [node name="pontos" type="RichTextLabel" parent="quadro-content/VBoxContainer/VBoxContainer" unique_id=1996064596]
 custom_minimum_size = Vector2(50, 0)
@@ -82,12 +95,6 @@ layout_mode = 2
 bbcode_enabled = true
 text = "Pontos: 0"
 fit_content = true
-
-[node name="audio_btn" type="Button" parent="quadro-content/VBoxContainer/VBoxContainer" unique_id=136880703]
-layout_mode = 2
-size_flags_horizontal = 0
-theme = ExtResource("3_86s25")
-text = "🔊"
 
 [node name="Control" type="Control" parent="quadro-content/VBoxContainer" unique_id=617957667]
 layout_mode = 2
@@ -146,4 +153,4 @@ text = "10"
 stream = ExtResource("4_jg5gk")
 autoplay = true
 
-[connection signal="pressed" from="quadro-content/VBoxContainer/VBoxContainer/audio_btn" to="." method="_on_audio_btn_pressed"]
+[connection signal="value_changed" from="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]

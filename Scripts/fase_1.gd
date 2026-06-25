@@ -1,32 +1,42 @@
 extends Control
 
-# Variáveis de Controle
-var vidas: int = 3
-var pontos: int = 0
+# Variáveis de Controle Locais
 var resposta_correta: int = 0
 var perguntas_respondidas: int = 0
 const TOTAL_PERGUNTAS: int = 3
 
-# Controle de Áudio
-var mutado: bool = false
+# Variável para rastrear se o jogador jogou perfeitamente nesta fase
+var errou_nesta_fase: bool = false
 
-# Referências (Verifique se os caminhos batem com sua árvore de cenas)
-@onready var vidas_label = get_node_or_null("quadro-content/VBoxContainer/VBoxContainer/vidas")
+# --- Caminhos Atualizados Conforme a Nova Estrutura ---
+@onready var vidas_label = get_node_or_null("quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer/vidas")
+@onready var volume_slider = get_node_or_null("quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer/VolumeSlider")
 @onready var pontos_label = get_node_or_null("quadro-content/VBoxContainer/VBoxContainer/pontos")
+
 @onready var pergunta_label = get_node_or_null("quadro-content/VBoxContainer/pergunta")
 @onready var grid_respostas = get_node_or_null("quadro-content/VBoxContainer/resposta_btn")
-
 @onready var audio_player = $AudioStreamPlayer
-@onready var audio_btn = $"quadro-content/VBoxContainer/VBoxContainer/audio_btn"
 
 func _ready():
 	randomize()
 
-	if vidas_label == null:
-		print("Erro: Caminhos dos nós não encontrados!")
+	# Alerta de segurança caso você tenha digitado algum nome diferente na árvore
+	if vidas_label == null or volume_slider == null:
+		print("Erro: Verifique os nomes dentro do seu TopoHUDContainer!")
 		return
 
-	audio_btn.text = "🔊"
+	# Garante que as vidas começam em 3 e os pontos em 0 ao iniciar a Fase 1
+	Global.resetar_jogo()
+
+	# 1. Faz o Slider começar na posição que o jogador deixou (ou no padrão 0.5)
+	volume_slider.value = Global.volume_salvo
+	
+	# 2. Aplica o áudio baseado nesse valor recuperado do Global
+	_on_volume_slider_value_changed(Global.volume_salvo)
+	
+	# Só conecta se o sinal já não tiver sido conectado pelo editor
+	if not volume_slider.value_changed.is_connected(_on_volume_slider_value_changed):
+		volume_slider.value_changed.connect(_on_volume_slider_value_changed)
 
 	atualizar_hud()
 	gerar_pergunta()
@@ -36,7 +46,6 @@ func _ready():
 			botao.pressed.connect(_ao_pressionar_botao.bind(botao))
 
 func gerar_pergunta():
-	# Verifica se já respondeu as 3 perguntas
 	if perguntas_respondidas >= TOTAL_PERGUNTAS:
 		vencer_fase()
 		return
@@ -61,12 +70,13 @@ func gerar_pergunta():
 
 func _ao_pressionar_botao(botao: Button):
 	if int(botao.text) == resposta_correta:
-		pontos += 10
+		Global.pontos += 10
 		perguntas_respondidas += 1
 		gerar_pergunta()
 	else:
-		vidas -= 1
-		if vidas <= 0:
+		errou_nesta_fase = true # O jogador errou, perde o direito ao bônus
+		Global.vidas -= 1
+		if Global.vidas <= 0:
 			perder_fase()
 		else:
 			gerar_pergunta()
@@ -75,29 +85,33 @@ func _ao_pressionar_botao(botao: Button):
 
 func atualizar_hud():
 	var coracoes = ""
-
-	for i in range(vidas):
+	for i in range(Global.vidas):
 		coracoes += "❤️"
 
 	vidas_label.text = "[left]" + coracoes + "[/left]"
-	pontos_label.text = "[left]Pontos: " + str(pontos) + "[/left]"
+	pontos_label.text = "[left]Pontos: " + str(Global.pontos) + "[/left]"
 
 # --- Lógica de Transição de Telas ---
 
 func vencer_fase():
+	# RECOMPENSA: Se não errou e tem menos de 3 corações, ganha +1 vida
+	if not errou_nesta_fase and Global.vidas < 3:
+		Global.vidas += 1
+		print("Perfeito! Recuperou 1 coração.")
+
+	Global.fase_atual = 1
 	get_tree().change_scene_to_file("res://Scenes/Victory.tscn")
 
 func perder_fase():
 	get_tree().change_scene_to_file("res://Scenes/GameOver.tscn")
 
-# --- Controle de Áudio ---
+# --- Novo Controle de Áudio Gradual ---
 
-func _on_audio_btn_pressed() -> void:
-	mutado = !mutado
-
-	if mutado:
+func _on_volume_slider_value_changed(value: float) -> void:
+	# Salva o novo valor no script Global toda vez que o jogador arrastar a bolinha
+	Global.volume_salvo = value
+	
+	if value == 0:
 		audio_player.volume_db = -80
-		audio_btn.text = "🔇"
 	else:
-		audio_player.volume_db = 0
-		audio_btn.text = "🔊"
+		audio_player.volume_db = linear_to_db(value)

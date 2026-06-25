@@ -124,4 +124,5 @@ text = "QUIT GAME"
 libraries/ = SubResource("AnimationLibrary_q6vst")
 autoplay = &"fade_in"
 
+[connection signal="pressed" from="VBoxContainer/next_level_btn" to="." method="_on_next_level_btn_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit_btn" to="." method="_on_quit_btn_pressed"]

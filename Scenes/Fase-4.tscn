@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://c2wdli61ux0ex"]
+
+[ext_resource type="Script" uid="uid://b3nv37e5dl0i3" path="res://Scripts/fase_4.gd" id="1_q7r26"]
+[ext_resource type="Texture2D" uid="uid://bcrfsf2rchjwk" path="res://Assets/Backgrounds/bg-fase-1.png" id="2_7t8yl"]
+[ext_resource type="PackedScene" uid="uid://w5nl1m2g7okj" path="res://Scenes/Pause-Menu.tscn" id="3_rviyc"]
+[ext_resource type="AudioStream" uid="uid://dithkync6mluj" path="res://Assets/Audio/bg_song.wav" id="4_5wvdy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvmal"]
+bg_color = Color(0.6313726, 0.6156863, 0.3137255, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_500fo"]
+bg_color = Color(0.6627049, 0.6117087, 1.92523e-07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5yfjq"]
+bg_color = Color(0.37784737, 0.68543804, 0.3623184, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_500fo"]
+Button/font_sizes/font_size = 32
+Button/styles/hover = SubResource("StyleBoxFlat_wvmal")
+Button/styles/normal = SubResource("StyleBoxFlat_500fo")
+Button/styles/pressed = SubResource("StyleBoxFlat_5yfjq")
+
+[node name="Fase4" type="Control" unique_id=1071570570]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q7r26")
+
+[node name="bg" type="TextureRect" parent="." unique_id=2055921352]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7t8yl")
+expand_mode = 2
+
+[node name="stewie" type="TextureRect" parent="." unique_id=292064765]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="quadro-content" type="VBoxContainer" parent="." unique_id=1771156208]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 171.0
+offset_right = 811.0
+offset_bottom = 426.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="quadro-content" unique_id=700764757]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="quadro-content/VBoxContainer" unique_id=892241468]
+layout_mode = 2
+
+[node name="TopoHUDContainer" type="HBoxContainer" parent="quadro-content/VBoxContainer/VBoxContainer" unique_id=79380286]
+layout_mode = 2
+
+[node name="vidas" type="RichTextLabel" parent="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer" unique_id=1785252261]
+custom_minimum_size = Vector2(70, 20)
+layout_mode = 2
+bbcode_enabled = true
+text = "❤️❤️❤️"
+fit_content = true
+
+[node name="SpacerHUD" type="Control" parent="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer" unique_id=1028619208]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="VolumeSlider" type="HSlider" parent="quadro-content/VBoxContainer/VBoxContainer/TopoHUDContainer" unique_id=11829848]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="pontos" type="RichTextLabel" parent="quadro-content/VBoxContainer/VBoxContainer" unique_id=1996064596]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+bbcode_enabled = true
+text = "Pontos: 0"
+fit_content = true
+
+[node name="Control" type="Control" parent="quadro-content/VBoxContainer" unique_id=617957667]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="pergunta" type="RichTextLabel" parent="quadro-content/VBoxContainer" unique_id=953583171]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+bbcode_enabled = true
+text = "Quanto é 5 + 10?"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="quadro-content/VBoxContainer" unique_id=2051759729]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="resposta_btn" type="GridContainer" parent="quadro-content/VBoxContainer" unique_id=652970724]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_500fo")
+columns = 2
+
+[node name="a_btn" type="Button" parent="quadro-content/VBoxContainer/resposta_btn" unique_id=608295926]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "5"
+
+[node name="b_btn" type="Button" parent="quadro-content/VBoxContainer/resposta_btn" unique_id=1062769375]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "15"
+
+[node name="c_btn" type="Button" parent="quadro-content/VBoxContainer/resposta_btn" unique_id=1326435961]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "20"
+
+[node name="d_btn" type="Button" parent="quadro-content/VBoxContainer/resposta_btn" unique_id=1693699190]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "10"
+
+[node name="PauseMenu" parent="." unique_id=1843218790 instance=ExtResource("3_rviyc")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1868388539]
+stream = ExtResource("4_5wvdy")
+autoplay = true

@@ -45,10 +45,21 @@ custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_emmkq")
 
+[node name="restart_btn" type="Button" parent="menu_holder" unique_id=755169767]
+layout_mode = 2
+theme = ExtResource("1_emmkq")
+text = "RESTAR LEVEL"
+
+[node name="HSeparator2" type="HSeparator" parent="menu_holder" unique_id=1913485139]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_emmkq")
+
 [node name="quit_btn" type="Button" parent="menu_holder" unique_id=732183246]
 layout_mode = 2
 theme = ExtResource("1_emmkq")
 text = "QUIT GAME"
 
 [connection signal="pressed" from="menu_holder/resume_btn" to="." method="_on_resume_btn_pressed"]
+[connection signal="pressed" from="menu_holder/restart_btn" to="." method="_on_restart_btn_pressed"]
 [connection signal="pressed" from="menu_holder/quit_btn" to="." method="_on_quit_btn_pressed"]

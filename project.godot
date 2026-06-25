@@ -12,8 +12,12 @@ config_version=5
 
 config/name="projeto-fag"
 run/main_scene="uid://dskn5s5kbaunq"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://ovx52d08koo4"
 
 [physics]
 

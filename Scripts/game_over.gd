@@ -12,6 +12,8 @@ func _process(delta: float) -> void:
 
 
 func _on_restart_btn_pressed() -> void:
+	get_tree().paused = false
+	Global.resetar_jogo() # <--- ISSO VAI DEVOLVER AS 3 VIDAS E ZERAR OS PONTOS
 	get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")
 
 

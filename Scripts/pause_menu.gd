@@ -25,3 +25,11 @@ func _on_resume_btn_pressed() -> void:
 
 func _on_quit_btn_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_restart_btn_pressed() -> void:
+	# 1. Despausa o jogo para que a nova fase rode normalmente
+	get_tree().paused = false
+	
+	# 2. Recarrega a cena atual do zero (Fase 1) ressetando pontos e vidas
+	get_tree().reload_current_scene()
